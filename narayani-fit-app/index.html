@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Narayani Fit</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone" aria-label="Narayani Fit mobile app prototype">
+        <header class="topbar">
+          <button class="icon-button" id="backButton" aria-label="Back" title="Back">
+            <span aria-hidden="true">&lt;</span>
+          </button>
+          <div>
+            <p class="eyebrow" id="sectionEyebrow">Your wellness journey</p>
+            <h1 id="screenTitle">Narayani Fit</h1>
+          </div>
+          <button class="icon-button" id="resetButton" aria-label="Reset demo" title="Reset demo">
+            <span aria-hidden="true">R</span>
+          </button>
+        </header>
+
+        <section id="onboarding" class="screen active" aria-label="Onboarding">
+          <div class="brand-panel">
+            <div class="brand-mark" aria-hidden="true">NF</div>
+            <div>
+              <h2>Narayani Fit</h2>
+              <p>AI fitness, Indian nutrition, yoga, mind care, and accountability in one calm daily flow.</p>
+            </div>
+          </div>
+
+          <div class="progress-rail" aria-label="Onboarding progress">
+            <span class="progress-dot active"></span>
+            <span class="progress-dot"></span>
+            <span class="progress-dot"></span>
+            <span class="progress-dot"></span>
+            <span class="progress-dot"></span>
+          </div>
+
+          <form id="profileForm" class="wizard">
+            <fieldset class="step active" data-step="0">
+              <legend>What should your plan optimize for?</legend>
+              <label class="choice"><input type="radio" name="goal" value="Weight loss" checked /> Weight loss</label>
+              <label class="choice"><input type="radio" name="goal" value="Strength" /> Strength</label>
+              <label class="choice"><input type="radio" name="goal" value="Flexibility" /> Flexibility</label>
+              <label class="choice"><input type="radio" name="goal" value="Stress balance" /> Stress balance</label>
+            </fieldset>
+
+            <fieldset class="step" data-step="1">
+              <legend>Your body profile</legend>
+              <div class="field-grid">
+                <label>Age <input type="number" name="age" min="13" max="80" value="29" /></label>
+                <label>Height <input type="number" name="height" min="120" max="220" value="165" /></label>
+                <label>Weight <input type="number" name="weight" min="35" max="180" value="72" /></label>
+                <label>Target <input type="number" name="target" min="35" max="180" value="64" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-step="2">
+              <legend>How active are you right now?</legend>
+              <label class="choice"><input type="radio" name="activity" value="Beginner" checked /> Beginner: light movement, new routine</label>
+              <label class="choice"><input type="radio" name="activity" value="Moderate" /> Moderate: workouts 2-3 days/week</label>
+              <label class="choice"><input type="radio" name="activity" value="Advanced" /> Advanced: structured training</label>
+            </fieldset>
+
+            <fieldset class="step" data-step="3">
+              <legend>Food preferences</legend>
+              <label class="choice"><input type="radio" name="diet" value="Vegetarian" checked /> Vegetarian Indian plan</label>
+              <label class="choice"><input type="radio" name="diet" value="Non-vegetarian" /> Non-vegetarian Indian plan</label>
+              <label class="choice"><input type="radio" name="diet" value="High-protein" /> High-protein mixed plan</label>
+            </fieldset>
+
+            <fieldset class="step" data-step="4">
+              <legend>Weekly rhythm</legend>
+              <label>Workout days <input type="range" name="days" min="2" max="6" value="4" /></label>
+              <output id="daysOutput">4 days per week</output>
+              <label>Daily time <input type="range" name="minutes" min="15" max="60" value="35" /></label>
+              <output id="minutesOutput">35 minutes per day</output>
+            </fieldset>
+
+            <div class="wizard-actions">
+              <button type="button" class="secondary" id="prevStep">Previous</button>
+              <button type="button" class="primary" id="nextStep">Next</button>
+              <button type="submit" class="primary hidden" id="generatePlan">Generate Plan</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="dashboard" class="screen" aria-label="Dashboard">
+          <div class="hero-status">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2 id="todayFocus">Full Body Foundation</h2>
+              <p id="todayMeta">35 min - 4 moves - Beginner friendly</p>
+            </div>
+            <div class="ring" aria-label="Daily score"><span id="dailyScore">82</span></div>
+          </div>
+
+          <div class="quick-grid">
+            <button class="metric" data-nav="workout"><strong id="streakValue">7</strong><span>day streak</span></button>
+            <button class="metric" data-nav="nutrition"><strong id="calorieValue">1,620</strong><span>cal target</span></button>
+            <button class="metric" data-nav="wellness"><strong id="sleepValue">7.4h</strong><span>sleep</span></button>
+          </div>
+
+          <section class="plan-preview">
+            <div class="section-head">
+              <h3>Your AI plan</h3>
+              <button class="ghost" id="regeneratePlan">Regenerate</button>
+            </div>
+            <div id="planList" class="plan-list"></div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <h3>Momentum</h3>
+              <span id="momentumLabel">5 of 7 habits complete</span>
+            </div>
+            <div class="habit-row" id="habitRow"></div>
+          </section>
+        </section>
+
+        <section id="workout" class="screen" aria-label="Workout">
+          <div class="active-workout">
+            <p class="eyebrow">AI workout generator</p>
+            <h2 id="workoutName">Strength + Mobility</h2>
+            <p id="workoutDescription">A compact session built around your current goal and available time.</p>
+            <div class="timer">
+              <span id="timerDisplay">00:45</span>
+              <button class="primary" id="timerToggle">Start</button>
+            </div>
+          </div>
+          <div class="exercise-list" id="exerciseList"></div>
+          <button class="secondary full" id="completeWorkout">Complete Workout</button>
+        </section>
+
+        <section id="nutrition" class="screen" aria-label="Nutrition">
+          <div class="macro-card">
+            <div>
+              <p class="eyebrow">Calories</p>
+              <h2><span id="caloriesLogged">940</span> / <span id="caloriesGoal">1620</span></h2>
+            </div>
+            <div class="macro-bars">
+              <span style="--value: 72%"></span>
+              <span style="--value: 48%"></span>
+              <span style="--value: 65%"></span>
+            </div>
+          </div>
+          <form id="mealForm" class="inline-form">
+            <input name="meal" placeholder="Add meal, e.g. paneer bowl" />
+            <input name="calories" type="number" min="20" max="1200" placeholder="kcal" />
+            <button class="primary" type="submit">Add</button>
+          </form>
+          <div id="mealList" class="meal-list"></div>
+          <div class="water-card">
+            <div>
+              <h3>Water tracker</h3>
+              <p><span id="waterCount">5</span> of 8 glasses</p>
+            </div>
+            <button class="icon-button accent" id="addWater" aria-label="Add water" title="Add water">+</button>
+          </div>
+          <section>
+            <div class="section-head">
+              <h3>7-day Indian meal plan</h3>
+              <button class="ghost" id="toggleDiet">Vegetarian</button>
+            </div>
+            <div id="mealPlan" class="meal-plan"></div>
+          </section>
+        </section>
+
+        <section id="wellness" class="screen" aria-label="Wellness">
+          <div class="breathing-panel">
+            <p class="eyebrow">Breathing</p>
+            <h2>Box breathing reset</h2>
+            <div class="breath-orb" id="breathOrb">Inhale</div>
+            <button class="primary" id="breathButton">Begin 60s</button>
+          </div>
+          <form id="moodForm" class="mood-form">
+            <label>Mood <input type="range" name="mood" min="1" max="5" value="4" /></label>
+            <label>Stress <input type="range" name="stress" min="1" max="5" value="2" /></label>
+            <button class="secondary" type="submit">Save Check-in</button>
+          </form>
+          <div class="tip-box" id="wellnessTip">Tip: Add a 10-minute walk after lunch to smooth energy and improve digestion.</div>
+          <div class="session-grid" id="sessionGrid"></div>
+        </section>
+
+        <section id="community" class="screen" aria-label="Community">
+          <div class="challenge-banner">
+            <p class="eyebrow">Weekly challenge</p>
+            <h2>#NarayaniFit30DayChallenge</h2>
+            <p>Complete 4 workouts and 3 wellness check-ins this week.</p>
+            <button class="primary" id="joinChallenge">Join Challenge</button>
+          </div>
+          <div id="leaderboard" class="leaderboard"></div>
+          <div id="badges" class="badges"></div>
+          <div class="coach-chat">
+            <div id="chatLog"></div>
+            <form id="chatForm" class="inline-form">
+              <input name="message" placeholder="Ask your AI coach" />
+              <button class="primary" type="submit">Ask</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="analytics" class="screen" aria-label="Analytics">
+          <div class="chart-card">
+            <div class="section-head">
+              <h3>Calories in vs out</h3>
+              <span>7 days</span>
+            </div>
+            <svg id="calorieChart" viewBox="0 0 320 150" role="img" aria-label="Calories chart"></svg>
+          </div>
+          <div class="chart-card">
+            <div class="section-head">
+              <h3>Consistency heatmap</h3>
+              <span id="consistencyText">82%</span>
+            </div>
+            <div id="heatmap" class="heatmap"></div>
+          </div>
+          <div class="report-card">
+            <h3>Monthly fitness report</h3>
+            <p id="reportText">You are trending toward better consistency. Workouts are up 18% and late-night stress logs are down.</p>
+            <button class="secondary" id="downloadReport">Prepare PDF Export</button>
+          </div>
+        </section>
+
+        <nav class="tabbar" aria-label="Primary navigation">
+          <button class="tab active" data-nav="dashboard"><span>H</span><small>Home</small></button>
+          <button class="tab" data-nav="workout"><span>W</span><small>Workout</small></button>
+          <button class="tab" data-nav="nutrition"><span>N</span><small>Meals</small></button>
+          <button class="tab" data-nav="wellness"><span>M</span><small>Mind</small></button>
+          <button class="tab" data-nav="community"><span>C</span><small>Social</small></button>
+          <button class="tab" data-nav="analytics"><span>A</span><small>Stats</small></button>
+        </nav>
+      </section>
+
+      <aside class="desktop-panel" aria-label="Product roadmap">
+        <p class="eyebrow">Launch blueprint</p>
+        <h2>Built from the Narayani Fit plan</h2>
+        <p>This prototype condenses the planned React Native app into a clickable local build with mock AI behavior, Indian meal planning, daily tracking, challenges, and analytics.</p>
+        <div class="roadmap">
+          <span>Phase 1: Auth + onboarding</span>
+          <span>Phase 2: Workout + nutrition</span>
+          <span>Phase 3: Wellness + community</span>
+          <span>Phase 4: Testing + launch</span>
+        </div>
+      </aside>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
